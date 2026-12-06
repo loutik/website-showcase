@@ -1,95 +1,89 @@
-# Template `README.md` pour les dépôts
+# Loutik — Site vitrine
 
-## Prompt IA
-
-Tu es un ingénieur SRE senior garant du respect des bonnes pratiques de l’industrie. Ta mission est de rédiger le fichier `README.md` du projet en restant concis, clair et professionnel dans tes explications.
-
-Ci-dessous se trouve un template Markdown du `README.md`. Les commentaires entre crochets `[]` sont des instructions destinées à ton persona et ne doivent jamais apparaître dans le résultat final.
-
-Ta réponse doit contenir uniquement le résultat final, sans texte supplémentaire ni explication.
-
-Informations à prendre en compte :
-
-Charte graphique
-
-    Primaire (Bleu Pétrole) : #00687A (boutons, accents, liens actifs)
-
-    Accent (Corail / Terracotta) : #E8704C (touches subtiles, badges, dégradé)
-
-    Sombre (Abysses) : #061A23 (fond du Hero, 3e carte contrastée, footer)
-
-    Surfaces : #FFFFFF (fond principal) et #F8FAFC (sections secondaires)
-
-    Textes : #0F172A (titres) et #475569 (paragraphes)
-
-* [INSÉRER LES INFORMATIONS]
-
-````markdown
-# [nom]
-
-![Bannière du projet]([Insère l'URL de l'image si fournie, sinon supprime cette ligne])
+![Bannière de Loutik](./public/banniere_loutik.svg)
 
 ## Contexte
 
-[Rédige une description claire et professionnelle du projet basée sur les informations fournies]
+Ce dépôt contient le site vitrine de **Loutik**, une initiative personnelle qui propose un hébergement gratuit et souverain aux projets open-source non lucratifs. Le site présente les services hébergés, l’infrastructure et les modalités pour proposer un projet.
 
------
+Le site est généré statiquement avec [Astro](https://astro.build/) et servi par NGINX. Il est disponible à l’adresse [www.loutik.fr](https://www.loutik.fr).
 
 ## Structure du dépôt
 
-L’organisation du dépôt suit la logique suivante :
-
 ```text
-[Génération de l’arborescence du projet avec les dossiers et fichiers importants]
+.
+├── public/                 # Images, icônes et documents publics
+├── src/
+│   ├── components/         # Composants Astro partagés
+│   ├── content/projects/   # Fiches des services hébergés
+│   ├── data/               # Configuration du site et liens
+│   ├── layouts/            # Mise en page commune
+│   ├── pages/              # Pages Astro et routes du site
+│   └── styles/             # Styles globaux
+├── Dockerfile              # Construction et image de production
+├── docker-compose.yml      # Lancement du site avec Docker Compose
+├── nginx.conf              # Configuration du serveur web
+├── package.json            # Dépendances et commandes npm
+└── astro.config.mjs        # Configuration Astro
 ```
 
-- **`[<chemin>/]`** : [Description de l’utilité du dossier]
-- **`[<chemin>/<nom.extension>]`** : [Description de l’utilité du fichier]
+Les principales pages sont `/` (accueil), `/infrastructure` et `/proposer`. Les projets présentés sur la page d’accueil sont définis dans `src/content/projects/`.
 
------
+## Utilisation
 
-## Utilisation de [nom]
+### Prérequis
 
-### 1. Cloner le dépôt localement
+- Node.js `>=22.23.4` et npm pour le développement local
+- Docker avec Docker Compose pour exécuter le conteneur
+
+### Développement local
 
 ```bash
-git clone [URL du dépôt]
-cd [Nom du dépôt]
+git clone https://github.com/loutik/website-showcase.git
+cd website-showcase
+npm ci
+npm run dev
 ```
 
-### 2. [Action à réaliser]
+Astro affiche l’adresse locale du serveur de développement dans le terminal.
 
-[Description de l’action]
+Pour générer le site statique et le prévisualiser :
 
 ```bash
-[Exemple de commande]
+npm run build
+npm run preview
 ```
 
-### 3. [Action suivante]
+### Exécution avec Docker
 
-[Ajouter autant d’étapes que nécessaire]
+À la racine du dépôt, construisez et démarrez le site :
 
------
+```bash
+docker compose up --build -d
+```
+
+Le site est alors accessible sur [http://localhost:8080](http://localhost:8080). Pour arrêter le conteneur :
+
+```bash
+docker compose down
+```
 
 ## Bonnes pratiques et sécurité
 
-1. **[Nom de la bonne pratique]** : [Description]
-2. **[Nom de la bonne pratique]** : [Description]
+- Utilisez `npm ci` pour installer les versions verrouillées dans `package-lock.json`.
+- Vérifiez les changements localement avec `npm run build` avant de les proposer.
+- Ne placez pas de secrets ni de données sensibles dans le dépôt : le site est publié comme contenu statique.
+- L’image de production exécute NGINX avec un utilisateur non privilégié.
 
-```bash
-[Commande à exécuter si nécessaire]
-```
+## Licence
 
------
+Le projet est distribué sous licence [GNU GPL v3](./LICENSE.md).
 
-## 👨‍💻 Mainteneurs
+## Mainteneur
 
 - **Louis MEDO** | [LinkedIn](https://www.linkedin.com/in/louismedo/) | [Portfolio](https://louis.loutik.fr/) | [GitHub](https://github.com/FireToak) | [louis.medo@loutik.fr](mailto:louis.medo@loutik.fr)
 
------
-
 <div align="center">
 <br>
-<small><i>Dernière mise à jour : [jour mois année — Exemple : 15 avril 2026]</i></small>
+<small><i>Dernière mise à jour : 6 décembre 2026</i></small>
 </div>
-````
