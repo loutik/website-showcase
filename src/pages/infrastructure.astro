@@ -1,0 +1,282 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import { siteConfig } from '../data/site';
+
+// Étapes du parcours d'une requête (Schéma visuel 1)
+const networkFlow = [
+  {
+    step: '01',
+    zone: 'Collecte du trafic',
+    title: 'Point d’entrée',
+    desc: 'Reçoit le trafic public, gère le chiffrement HTTPS et filtre les premières attaques.',
+    tech: ['VPS Infomaniak', 'NGINX', 'Crowdsec'],
+    accent: 'border-[#E8704C]/50 bg-[#E8704C]/10 text-[#E8704C]',
+  },
+  {
+    step: '02',
+    zone: 'Liaison chiffrée',
+    title: 'Tunnel VPN privé',
+    desc: 'Relie le serveur public au réseau local sans jamais exposer nos serveurs directement sur Internet.',
+    tech: ['Tailscale', 'WireGuard'],
+    accent: 'border-[#00687A]/50 bg-[#00687A]/10 text-[#38BDF8]',
+  },
+  {
+    step: '03',
+    zone: 'Contrôle d\'accès',
+    title: 'Pare-feu',
+    desc: 'Inspecte les paquets en temps réel et cloisonne chaque service dans son propre réseau virtuel.',
+    tech: ['OPNsense IPS', 'Switch Zyxel'],
+    accent: 'border-[#00687A]/50 bg-[#00687A]/10 text-[#38BDF8]',
+  },
+  {
+    step: '04',
+    zone: 'Hébergement',
+    title: 'Cluster de serveurs',
+    desc: 'Exécute les applications sur plusieurs machines physiques pour absorber les pannes matérielles.',
+    tech: ['3× Proxmox VE', 'Cluster K3s HA'],
+    accent: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
+  },
+];
+
+// Nœuds du cluster Kubernetes (Schéma visuel 2)
+const controlPlanes = [
+  { name: 'Control Plane 1', host: 'pve1', role: 'Leader', active: true },
+  { name: 'Control Plane 2', host: 'pve2', role: 'Standby', active: false },
+  { name: 'Control Plane 3', host: 'pve3', role: 'Standby', active: false },
+];
+
+// Matériel & Méthodologie
+const pillars = [
+  {
+    category: 'Matériel réseau',
+    title: 'Compact, silencieux et dédié',
+    borderClass: 'border-t-[#E8704C]',
+    items: [
+      'Pare-feu : HP T730 (AMD GX-420CA, 8 Go RAM, double NIC 1 Gb/s)',
+      'Commutateur : Zyxel GS1200-8 manageable (8 ports 1 Gb/s, VLANs)',
+      'Hyperviseurs : 3 nœuds physiques Proxmox VE (pve1, pve2, pve3)',
+    ],
+  },
+  {
+    category: 'Automatisation',
+    title: 'Infrastructure as Code',
+    borderClass: 'border-t-[#00687A]',
+    items: [
+      'Gestion des machines en mode « Cattle vs Pets » avec Ansible',
+      'Déploiements automatisés via ArgoCD : Git est l’unique source de vérité',
+      'Aucune intervention manuelle (kubectl apply) en production',
+    ],
+  },
+  {
+    category: 'Documentation',
+    title: 'Rigoureuse et ouverte à tous',
+    borderClass: 'border-t-[#38BDF8]',
+    items: [
+      'Structurée selon le standard Diataxis (guides, références, explications)',
+      'Chaque choix technique majeur est justifié par un ADR',
+      'Dépôts Git et procédures accessibles publiquement',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Infrastructure"
+  description="Découvrez l'architecture hybride de Loutik : VPS Edge Infomaniak, OPNsense, Proxmox VE, Kubernetes K3s haute disponibilité et GitOps."
+>
+  <main class="bg-white text-slate-900">
+    <!-- En-tête sombre avec grille technique -->
+    <section class="relative overflow-hidden border-b border-white/10 bg-[#061A23] text-white">
+      <div
+        class="pointer-events-none absolute inset-0 opacity-20"
+        style="background-image: radial-gradient(#00687A 1px, transparent 1px); background-size: 28px 28px;"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:py-24">
+        <div class="animate-fade-up max-w-3xl">
+          <p class="text-sm font-bold uppercase tracking-widest text-[#E8704C]">
+            Architecture hybride
+          </p>
+          <h1 class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+            Sous le capot de Loutik
+          </h1>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+            Une infrastructure conçue selon les standards Cloud et DevSecOps : haute disponibilité, isolation réseau et automatisation complète.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visuel 1 : Le parcours d'une requête -->
+    <section class="mx-auto max-w-7xl px-6 py-20 lg:py-24">
+      <div class="max-w-2xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-[#00687A]">Flux réseau</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 lg:text-4xl">
+          Le chemin sécurisé de vos données
+        </h2>
+        <p class="mt-3 text-base text-slate-600">
+          Aucun serveur applicatif n'est exposé directement sur Internet. Chaque requête traverse quatre couches d'isolation.
+        </p>
+      </div>
+
+      <!-- Diagramme horizontal en cartes sombres -->
+      <div class="relative mt-12 overflow-hidden rounded-xl border border-white/10 bg-[#061A23] p-6 text-white shadow-xl sm:p-10">
+        <div
+          class="pointer-events-none absolute inset-0 opacity-15"
+          style="background-image: radial-gradient(#00687A 1px, transparent 1px); background-size: 28px 28px;"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-4">
+          {networkFlow.map((node, index) => (
+            <div class="relative flex flex-col justify-between rounded-xl border border-white/10 bg-[#041219]/80 p-6 transition-colors duration-200 hover:border-[#00687A]">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class={`rounded-md border px-2.5 py-1 text-xs font-semibold ${node.accent}`}>
+                    {node.zone}
+                  </span>
+                  <span class="font-mono text-xs text-slate-500">{node.step}</span>
+                </div>
+                <h3 class="mt-4 text-lg font-bold text-white">{node.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">{node.desc}</p>
+              </div>
+
+              <div class="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+                {node.tech.map((t) => (
+                  <span class="rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-slate-200">
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {/* Flèche de liaison entre les étapes (Desktop uniquement) */}
+              {index < networkFlow.length - 1 && (
+                <div class="absolute -right-4 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#00687A] text-white shadow lg:flex">
+                  <ArrowIcon class="h-3.5 w-3.5" />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Visuel 2 : Haute Disponibilité Kubernetes (K3s + Kube-VIP) -->
+    <section class="border-y border-slate-200 bg-slate-50 px-6 py-20 lg:py-24">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        
+        <!-- Explication -->
+        <div class="lg:col-span-5">
+          <p class="text-sm font-bold uppercase tracking-widest text-[#00687A]">Conteneurisation</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 lg:text-4xl">
+            Haute disponibilité avec Kubernetes (K3s)
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-600">
+            Les applications tournent sur un cluster de <strong>5 nœuds</strong> répartis sur nos serveurs physiques. Si un serveur tombe en panne, une adresse IP virtuelle (<strong>Kube-VIP</strong>) bascule automatiquement le trafic vers un nœud sain, sans coupure.
+          </p>
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-center gap-2.5">
+              <span class="h-2 w-2 rounded-full bg-[#00687A]"></span>
+              <span><strong>3 Control Planes :</strong> assurent le quorum et la décision.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-2 w-2 rounded-full bg-[#E8704C]"></span>
+              <span><strong>2 Workers dédiés :</strong> exécutent les conteneurs applicatifs.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Schéma visuel Kube-VIP en pur CSS -->
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
+          <!-- VIP -->
+          <div class="flex flex-col items-center">
+            <div class="rounded-lg border border-[#00687A] bg-[#061A23] px-5 py-3 text-center text-white shadow-md">
+              <div class="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+                Virtual IP (Kube-VIP)
+              </div>
+              <p class="mt-1 font-mono text-sm text-slate-200">vip.prd.k3s.infra.loutik.fr</p>
+            </div>
+
+            <!-- Connecteur vertical -->
+            <div class="h-6 w-0.5 bg-slate-300"></div>
+            <div class="h-0.5 w-2/3 bg-slate-300"></div>
+          </div>
+
+          <!-- 3 Control Planes -->
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {controlPlanes.map((cp) => (
+              <div class={`rounded-lg border p-4 text-center transition-colors ${cp.active ? 'border-[#00687A] bg-[#E6F4F7]/60' : 'border-slate-200 bg-slate-50'}`}>
+                <span class={`inline-block rounded px-2 py-0.5 font-mono text-[11px] font-bold uppercase ${cp.active ? 'bg-[#00687A] text-white' : 'bg-slate-200 text-slate-600'}`}>
+                  {cp.role}
+                </span>
+                <p class="mt-2 text-sm font-bold text-slate-900">{cp.name}</p>
+                <p class="mt-0.5 font-mono text-xs text-slate-500">Host: {cp.host}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- 2 Workers -->
+          <div class="mt-6 grid grid-cols-2 gap-4 border-t border-dashed border-slate-200 pt-5">
+            <div class="rounded-lg border border-[#E8704C]/30 bg-[#FFF4F0]/60 p-3.5 text-center">
+              <p class="text-sm font-bold text-slate-900">Worker Node 1</p>
+              <p class="text-xs text-slate-500">Applications</p>
+            </div>
+            <div class="rounded-lg border border-[#E8704C]/30 bg-[#FFF4F0]/60 p-3.5 text-center">
+              <p class="text-sm font-bold text-slate-900">Worker Node 2</p>
+              <p class="text-xs text-slate-500">Applications</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Matériel, GitOps & Documentation -->
+    <section class="mx-auto max-w-7xl px-6 py-20 lg:py-24">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {pillars.map((pillar) => (
+          <article class={`rounded-xl border border-slate-200 border-t-4 bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-[#00687A] hover:shadow-md ${pillar.borderClass}`}>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00687A]">{pillar.category}</p>
+            <h3 class="mt-2 text-xl font-bold text-slate-900">{pillar.title}</h3>
+            <ul class="mt-5 space-y-3 text-sm text-slate-600">
+              {pillar.items.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 font-bold text-[#E8704C]" aria-hidden="true">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <!-- Lien vers la documentation complète -->
+      <div class="relative mt-14 overflow-hidden rounded-xl border border-white/10 bg-[#061A23] p-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-10">
+        <div
+          class="pointer-events-none absolute inset-0 opacity-20"
+          style="background-image: radial-gradient(#00687A 1px, transparent 1px); background-size: 28px 28px;"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10">
+          <h3 class="text-xl font-bold">Envie de voir les schémas complets et les ADRs ?</h3>
+          <p class="mt-1.5 text-sm text-slate-300">
+            Toute la documentation technique, les règles ACL et les dépôts Git sont accessibles librement.
+          </p>
+        </div>
+        <a
+          href={siteConfig.links.docs}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative z-10 mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#00687A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#007D93] sm:mt-0"
+        >
+          <span>Ouvrir la documentation</span>
+          <ArrowIcon direction="up-right" />
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
