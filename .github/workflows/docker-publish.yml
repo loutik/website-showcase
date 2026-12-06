@@ -30,19 +30,13 @@ jobs:
       # * Récupération du code *
       # fetch-depth: 0 est nécessaire pour que docker/metadata-action puisse lire les tags Git      
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1 | https://github.com/actions/checkout/releases
         with:
           fetch-depth: 0
 
-      # * Mise en place de la variable d'environnement APP_VERSION *    
-      - name: Generate App Version
-        id: version
-        run: |
-          echo "APP_VERSION=$(git describe --tags --always --dirty)" >> $GITHUB_OUTPUT
-
       # * Authentification au registry *      
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0 | https://github.com/docker/login-action/releases
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -54,10 +48,10 @@ jobs:
       #   - ghcr.io/org/app:v1.2    → majeur.mineur (reçoit les patchs)
       #   - ghcr.io/org/app:v1      → majeur seul
       #   - ghcr.io/org/app:latest  → dernier build
-      #
+
       - name: Extract metadata (tags, labels) for Docker
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0 | https://github.com/docker/metadata-action/releases
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
@@ -72,7 +66,7 @@ jobs:
 
       # * Build et push de l'image *            
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0 | https://github.com/docker/build-push-action/releases
         with:
           context: .
           push: true
